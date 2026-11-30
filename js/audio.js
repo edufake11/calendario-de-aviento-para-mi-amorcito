@@ -78,10 +78,10 @@
 
   if (CANCION.archivo) {
     const a = new Audio();
-    a.preload = "metadata";
+    a.preload = "none";   // Safari descargaba los 4,5 MB al abrir la página
     a.loop = true;
     a.setAttribute("playsinline", "");
-    a.src = CANCION.archivo;
+    a.dataset.src = CANCION.archivo;   // se asigna al primer play: así no se descarga nada antes
     a.addEventListener("loadedmetadata", () => { cancion.disponible = true; avisar(); });
     a.addEventListener("error", () => {
       const queria = cancion.quiere;
@@ -142,10 +142,15 @@
     if (!cancion.el || cancion.disponible === false) return false;
     orden++;
     cancion.quiere = true;
+    if (!cancion.el.getAttribute("src")) cancion.el.src = cancion.el.dataset.src;   // primera vez: recién aquí se descarga
     despertar();
     conectarCancion();
     if (tocandoCaja) detenerCaja();
-    if (typeof o.desde === "number") { try { cancion.el.currentTime = o.desde; } catch (e) {} }
+    if (typeof o.desde === "number") {
+      // Si el archivo aún no se conoce (primera vez), saltar recién cuando se sepa su duración.
+      const el = cancion.el, ir = () => { try { el.currentTime = o.desde; } catch (e) {} };
+      if (el.readyState >= 1) ir(); else el.addEventListener("loadedmetadata", ir, { once: true });
+    }
     cancion.protagonista = !!o.protagonista;
     pref.cancion = true; guardar();
     const p = cancion.el.play();

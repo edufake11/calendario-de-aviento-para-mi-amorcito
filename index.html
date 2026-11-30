@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Jost:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="css/estilos.css?v=14">
+<link rel="stylesheet" href="css/estilos.css?v=15">
 </head>
 <body class="cargando">
 <canvas id="cielo" class="lienzo-cielo" aria-hidden="true"></canvas>
@@ -65,6 +65,7 @@
     <div class="progreso">
       <div class="progreso-texto"><span id="progresoTexto"></span><span id="progresoPct"></span></div>
       <div class="progreso-barra" id="progresoBarra" role="progressbar" aria-label="Sorpresas abiertas" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0"><span id="progresoRelleno"></span></div>
+      <p class="progreso-hito" id="progresoHito" aria-live="polite"></p>
     </div>
   </section>
 
@@ -109,6 +110,8 @@
       <button type="button" class="boton boton-oro" id="revivirHistoria">Volver a vivir nuestra historia</button>
     </div>
     <p class="album-vacio" id="albumVacio">Tus fotos, cartas y cupones aparecerán aquí cuando abras tu primera puerta.</p>
+    <h3 class="cofre-titulo" id="cofreTitulo">Nuestro cofre de recuerdos</h3>
+    <p class="cofre-texto">Toca una foto para verla en grande y desliza para recorrer nuestra historia.</p>
     <div class="album-fotos" id="albumFotos"></div>
     <div class="album-lista" id="albumLista"></div>
   </section>
@@ -266,6 +269,22 @@
   <button type="button" class="chip aniv-saltar" id="anivSaltar">Saltar al regalo</button>
 </section>
 
+<!-- ===================== VISOR DEL COFRE ===================== -->
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-labelledby="visorTitulo" hidden>
+  <div class="visor-escenario"><img id="visorImg" alt="" decoding="async"></div>
+  <div class="visor-pie">
+    <p class="eyebrow" id="visorFecha"></p>
+    <p class="visor-titulo" id="visorTitulo"></p>
+    <div class="visor-controles">
+      <button type="button" class="chip chip-redondo" id="visorAnterior" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span class="visor-cuenta" id="visorCuenta" aria-live="polite"></span>
+      <button type="button" class="chip chip-redondo" id="visorSiguiente" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <button type="button" class="enlace" id="visorCarta">Ver la carta de ese día</button>
+  </div>
+  <button type="button" class="chip chip-redondo visor-cerrar" id="visorCerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+
 <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 
 <aside class="panel-pruebas vidrio plegado" id="panelPruebas" hidden aria-label="Modo prueba">
@@ -283,10 +302,10 @@
 
 <noscript><p class="sin-js">Este calendario necesita JavaScript para abrir sus puertas. Actívalo en tu navegador, mi amor.</p></noscript>
 
-<script src="js/config.js?v=14"></script>
-<script src="js/audio.js?v=14"></script>
-<script src="js/efectos.js?v=14"></script>
-<script src="js/sorpresas.js?v=14"></script>
-<script src="js/app.js?v=14"></script>
+<script src="js/config.js?v=15"></script>
+<script src="js/audio.js?v=15"></script>
+<script src="js/efectos.js?v=15"></script>
+<script src="js/sorpresas.js?v=15"></script>
+<script src="js/app.js?v=15"></script>
 </body>
 </html>

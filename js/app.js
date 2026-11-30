@@ -140,7 +140,10 @@
 
   function pintarProgreso() {
     const n = totalAbiertas();
-    $("#progresoTexto").textContent = n === 0 ? "Aún no abres ninguna puerta" : n + (n === 1 ? " sorpresa abierta" : " sorpresas abiertas") + " de " + TOTAL;
+    $("#progresoTexto").textContent = n === 0 ? "Nuestra historia — aún sin recuerdos descubiertos" : "Nuestra historia — " + n + " de " + TOTAL + (n === 1 ? " recuerdo descubierto" : " recuerdos descubiertos");
+    const hitos = { 1: "La primera puerta ya es tuya.", 6: "Un cuarto del camino.", 12: "La mitad de nuestra historia.", 16: "Nuestro aniversario ya está en tu cofre.", 18: "Tres cuartos del camino.", 23: "Solo falta una puerta.", 24: "Descubriste todos nuestros recuerdos." };
+    const hito = Object.keys(hitos).map(Number).filter(k => k <= n).pop();
+    $("#progresoHito").textContent = hito ? hitos[hito] : "";
     $("#progresoPct").textContent = Math.round((n / TOTAL) * 100) + "%";
     $("#progresoRelleno").style.width = (n / TOTAL) * 100 + "%";
     const barra = $("#progresoBarra");
@@ -166,13 +169,17 @@
       etiqueta.textContent = "Es Navidad";
       reloj.textContent = "Feliz Navidad 🎄";
     } else if (proximo === 0) {
-      etiqueta.textContent = "Todas tus puertas ya están abiertas";
+      etiqueta.textContent = "Ya puedes abrir las 24 puertas";
       reloj.textContent = "Nochebuena ✨";
     } else {
       etiqueta.textContent = proximo === 1 ? "Tu primera puerta se abre en" : "La puerta " + proximo + " se abre en";
       reloj.textContent = formatoDuracion(Tiempo.apertura(proximo) - ahora);
     }
-    extra.textContent = pendientes.length ? (pendientes.length === 1 ? "La puerta " + pendientes[0] + " te está esperando." : "Tienes " + pendientes.length + " puertas esperándote.") : "";
+    extra.textContent = pendientes.length ? (pendientes.length === 1 ? "La puerta " + pendientes[0] + " te está esperando." : "Tienes " + pendientes.length + " puertas esperándote.")
+      : esNavidad() ? "Las 24 puertas son tuyas para siempre. Nuestro cofre de recuerdos te espera."
+      : proximo === 0 ? "Ya descubriste todo. Puedes volver a vivir nuestra historia cuando quieras."
+      : proximo === 1 ? "Muy pronto empieza nuestra historia, " + CFG.para + "."
+      : "A las 00:00 de Lima te espera la puerta " + proximo + ".";
 
     // Si en este segundo se abrió una puerta nueva, se repinta todo.
     const disp = Array.from({ length: TOTAL }, (_, i) => i + 1).filter(disponible).length;
@@ -183,10 +190,12 @@
   /* ======================================================================
      PUERTAS
      ====================================================================== */
+  /* Día de hoy en Lima (1–24) o 0 fuera del Adviento. */
+  function diaDeHoy() { const p = Tiempo.partes(Tiempo.ahora()); return p.year === CFG.anio && p.month === 12 && p.day <= TOTAL ? p.day : 0; }
   function estadoPuerta(d) { return abiertaVisible(d) ? "abierta" : disponible(d) ? "disponible" : "bloqueada"; }
 
   function pintarPuertas() {
-    const ol = $("#rejilla");
+    const ol = $("#rejilla"), hoyLima = diaDeHoy();
     ol.innerHTML = "";
     for (let d = 1; d <= TOTAL; d++) {
       const s = CFG.sorpresas[d - 1] || {};
@@ -196,15 +205,16 @@
       const miniatura = s.foto ? mini(s.foto) : null;
       const li = h("li", { class: "puerta-item", style: "--r:" + (((d * 37) % 7) - 3) * 0.4 + "deg;--i:" + d });
       const etiquetas = { abierta: "ya abierta, toca para volver a verla", disponible: "lista para abrir", bloqueada: "se abre el " + d + " de diciembre" };
-      const b = h("button", { type: "button", class: "puerta v-" + variante + " p-" + patron + " " + est, "data-d": d, "aria-label": "Puerta " + d + ", " + etiquetas[est] });
+      const b = h("button", { type: "button", class: "puerta v-" + variante + " p-" + patron + " " + est + (d === hoyLima ? " hoy" : "") + (s.tipo === "regalo" || s.regalo ? " con-regalo" : ""), "data-d": d, "aria-label": "Puerta " + d + ", " + etiquetas[est] });
       b.innerHTML =
         '<span class="puerta-hueco" aria-hidden="true"><span class="hueco-brillo"></span>' +
-          (est === "abierta" && miniatura ? '<img class="hueco-foto" src="' + miniatura + '" alt="" decoding="async">' : '<span class="hueco-icono">' + svgIcono(s.tipo === "vale" ? "taza" : s.tipo === "regalo" || s.regalo ? "regalo" : "corazon") + "</span>") +
+          (est === "abierta" && miniatura ? '<img class="hueco-foto" src="' + miniatura + '" alt="" loading="lazy" decoding="async">' : '<span class="hueco-icono">' + svgIcono(s.tipo === "vale" ? "taza" : s.tipo === "regalo" || s.regalo ? "regalo" : "corazon") + "</span>") +
         "</span>" +
         '<span class="puerta-hoja" aria-hidden="true"><span class="hoja-frente">' +
           '<span class="hoja-num">' + pad2(d) + "</span>" +
           svgIcono(ICONO_DIA[d] || NOMBRES_ICONOS[d % NOMBRES_ICONOS.length], "icono hoja-icono") +
-          '<span class="hoja-estado">' + (est === "bloqueada" ? CANDADO : est === "disponible" ? "Ábreme" : "") + "</span>" +
+          (s.tipo === "regalo" || s.regalo ? '<span class="hoja-cinta"></span>' : "") +
+          '<span class="hoja-estado">' + (est === "bloqueada" ? CANDADO : est === "disponible" ? (d === hoyLima ? "Hoy" : "Ábreme") : "") + "</span>" +
           '<span class="hoja-pomo"></span>' +
         '</span><span class="hoja-dorso"></span></span>';
       b.addEventListener("click", () => tocarPuerta(d, b));
@@ -256,6 +266,7 @@
     $("#modalDia").textContent = pad2(d);
     $("#modalFirma").textContent = [CFG.firma, CFG.de].filter(Boolean).join(", ");
     cuerpo.innerHTML = "";
+    cuerpo.classList.remove("sin-espera");
     const ctx = {
       dia: d, para: CFG.para, de: CFG.de, firma: CFG.firma,
       datos: Estado.datos(d), guardar: Estado.guardar,
@@ -386,8 +397,8 @@
     abiertas.forEach(({ d }) => {
       const s = CFG.sorpresas[d - 1];
       if (s.foto) {
-        fotos.append(h("button", { type: "button", class: "album-polaroid", style: "--r:" + (((d * 53) % 9) - 4) + "deg", onclick: () => (d === TOTAL ? abrirFinal() : abrirSorpresa(d)), "aria-label": "Ver el recuerdo del " + d + " de diciembre" },
-          h("img", { src: mini(s.foto), alt: s.titulo, decoding: "async" }),
+        fotos.append(h("button", { type: "button", class: "album-polaroid", style: "--r:" + (((d * 53) % 9) - 4) + "deg", onclick: () => abrirVisor(d), "aria-label": "Ver en grande la foto del " + d + " de diciembre" },
+          h("img", { src: mini(s.foto), alt: s.titulo, loading: "lazy", decoding: "async" }),
           h("span", { text: d + " dic · " + s.titulo })));
       } else {
         const dato = Estado.datos(d);
@@ -515,11 +526,12 @@
   }
   /* Reloj de una escena: el de la canción si suena; si no arranca en 4 s, el normal. */
   function crearReloj(desde, conCancion) {
-    let inicio = performance.now(), respaldo = false;
+    let inicio = performance.now(), respaldo = false, empezo = false, ultimo = 0;
     return function () {
       const transcurrido = (performance.now() - inicio) / 1000;
       if (conCancion && !respaldo) {
-        if (window.Sonido.cancion.sonando()) return window.Sonido.cancion.tiempo() - desde;
+        if (window.Sonido.cancion.sonando()) { empezo = true; ultimo = window.Sonido.cancion.tiempo() - desde; return ultimo; }
+        if (empezo) return ultimo;   // ella pausó la canción: la escena espera y sigue al reanudar
         if (transcurrido < 4) return 0;
         respaldo = true; inicio = performance.now(); return 0;
       }
@@ -881,6 +893,60 @@
 
   /* Las experiencias del 16 y del 24 empiezan directamente (fotos públicas). */
   function conFotos(rutas, alListo) { alListo(); }
+
+  /* ======================================================================
+     NUESTRO COFRE DE RECUERDOS · visor de fotos a pantalla completa
+     Solo fotos de puertas ya abiertas, en orden cronológico, sin recortes.
+     ====================================================================== */
+  let visorLista = [], visorPos = 0, visorFoco = null;
+  function abrirVisor(d) {
+    visorLista = Array.from({ length: TOTAL }, (_, i) => i + 1).filter(x => abiertaVisible(x) && CFG.sorpresas[x - 1].foto);
+    visorPos = Math.max(0, visorLista.indexOf(d));
+    if (!visorLista.length) return;
+    visorFoco = document.activeElement;
+    $("#aviso").classList.remove("visible");
+    const v = $("#visor"); v.hidden = false;
+    document.documentElement.classList.add("sin-scroll");
+    pintarVisor(0);
+    requestAnimationFrame(() => v.classList.add("visible"));
+    $("#visorCerrar").focus({ preventScroll: true });
+  }
+  function pintarVisor(dir) {
+    const d = visorLista[visorPos], s = CFG.sorpresas[d - 1], img = $("#visorImg");
+    img.classList.remove("entra-izq", "entra-der"); void img.offsetWidth;
+    if (dir) img.classList.add(dir > 0 ? "entra-der" : "entra-izq");
+    img.src = s.foto; img.alt = s.titulo;
+    $("#visorFecha").textContent = d + " de diciembre";
+    $("#visorTitulo").textContent = s.titulo;
+    $("#visorCuenta").textContent = (visorPos + 1) + " de " + visorLista.length;
+    $("#visorAnterior").disabled = visorPos === 0;
+    $("#visorSiguiente").disabled = visorPos === visorLista.length - 1;
+    const sig = visorLista[visorPos + 1]; if (sig) { const p = new Image(); p.decoding = "async"; p.src = CFG.sorpresas[sig - 1].foto; }
+  }
+  function moverVisor(paso) { const n = visorPos + paso; if (n < 0 || n >= visorLista.length) return; visorPos = n; pintarVisor(paso); window.Sonido.efecto("toque"); }
+  function cerrarVisor() {
+    const v = $("#visor"); if (v.hidden) return;
+    v.classList.remove("visible"); document.documentElement.classList.remove("sin-scroll");
+    setTimeout(() => { v.hidden = true; $("#visorImg").removeAttribute("src"); if (visorFoco && visorFoco.focus) visorFoco.focus({ preventScroll: true }); }, quieto() ? 0 : 300);
+  }
+  $("#visorCerrar").addEventListener("click", cerrarVisor);
+  $("#visorAnterior").addEventListener("click", () => moverVisor(-1));
+  $("#visorSiguiente").addEventListener("click", () => moverVisor(1));
+  $("#visorCarta").addEventListener("click", () => { const d = visorLista[visorPos]; cerrarVisor(); setTimeout(() => (d === TOTAL ? abrirFinal() : abrirSorpresa(d)), quieto() ? 0 : 320); });
+  $("#visor").addEventListener("click", e => { if (e.target.id === "visor" || e.target.classList.contains("visor-escenario")) cerrarVisor(); });
+  (function () {   // deslizar con el dedo
+    let x0 = null, y0 = 0;
+    const zona = $("#visor");
+    zona.addEventListener("touchstart", e => { if (e.touches.length === 1) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } }, { passive: true });
+    zona.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) moverVisor(dx < 0 ? 1 : -1); else if (dy > 90 && Math.abs(dy) > Math.abs(dx) * 1.3) cerrarVisor(); }, { passive: true });
+  })();
+  document.addEventListener("keydown", e => {
+    if ($("#visor").hidden) return;
+    if (e.key === "ArrowRight") moverVisor(1); else if (e.key === "ArrowLeft") moverVisor(-1); else if (e.key === "Escape") { e.stopImmediatePropagation(); cerrarVisor(); }
+  }, true);
+
+  /* Tocar una carta muestra todo el texto de inmediato (sin esperar la animación). */
+  $("#modalCuerpo").addEventListener("click", e => { if (e.target.closest(".lineas, .papel, .cupon-cuerpo")) $("#modalCuerpo").classList.add("sin-espera"); });
 
   /* ======================================================================
      NUESTRA CANCIÓN Y SONIDO (controles)
