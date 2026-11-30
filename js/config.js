@@ -116,7 +116,7 @@ window.CALENDARIO = {
     { tipo: "regalo", titulo: "Un día con todo lo que tú elijas", texto: "Desayuno, plan, comida, peli y postre.\nTodo el día decides tú y yo solo digo que sí.\nY para cerrar el día, un juego solo para los dos: ya veremos quién se pone más rojo." },
     { tipo: "carta", foto: "fotos/dia-07/foto.jpg", titulo: "Nuestro viaje", texto: "Uno de mis recuerdos favoritos.\nQuiero muchos viajes más contigo." },
     { tipo: "regalo", titulo: "El que querías para tu cumple", texto: "Sé que lo querías para tu cumpleaños y no pude dártelo.\nTarde, pero llegó: ahora sí es tuyo." },
-    { tipo: "carta", foto: "fotos/dia-09/foto.jpg", titulo: "Prueba de que estamos igual de locos", texto: "Por eso nos entendemos tan bien.\nNo cambies nunca." },
+    { tipo: "regalo", foto: "fotos/dia-09/foto.jpg", titulo: "Prueba de que estamos igual de locos", texto: "Por eso nos entendemos tan bien.\nY como sé que lo querías: un slime de torta de cumpleaños para que juegues todo lo que quieras.\nNo cambies nunca." },
     { tipo: "regalo", titulo: "Un poquito de glow", texto: "Para que tu maquillaje te dure todo el día.\nAunque sin nada ya eres la más bonita." },
     { tipo: "carta", foto: "fotos/dia-11/foto.jpg", titulo: "Esa laguna en Huaraz", texto: "Hacía frío, había viento y estaba nublado.\nY yo estaba feliz porque estaba contigo." },
     { tipo: "regalo", titulo: "Un Minion para ti", texto: "Bob y su osito Tim vienen a hacerte compañía.\nPara que lo abraces cuando yo no esté." },
@@ -130,7 +130,7 @@ window.CALENDARIO = {
     { tipo: "regalo", titulo: "Tulipanes para ti", texto: "Porque mereces flores aunque no haya un motivo.\nY hoy el motivo es que te amo." },
     { tipo: "carta", foto: "fotos/dia-21/foto.jpg", titulo: "Moca también lo sabe", texto: "Que en brazos de quien te ama se duerme mejor.\nHoy es el día más largo del año, y aun así contigo se me pasa volando." },
     { tipo: "regalo", titulo: "Para que te tapes riendo", texto: "Una manta con una foto tuya, de las graciosas 😜\nCada vez que te tapes te vas a reír y te vas a acordar de mí." },
-    { tipo: "carta", foto: "fotos/dia-23/foto.jpg", titulo: "Casi", texto: "Mañana es Nochebuena.\nGracias por este año, por tu paciencia, por tu risa y por todas nuestras fotos borrosas." },
+    { tipo: "regalo", foto: "fotos/dia-23/foto.jpg", titulo: "Casi", texto: "Mañana es Nochebuena.\nGracias por este año, por tu paciencia, por tu risa y por todas nuestras fotos borrosas.\nHoy te regalo un perfume que se llama «Sweetest Song», como nuestra canción: para que huelas a lo más dulce." },
     { tipo: "final", regalo: true, foto: "fotos/dia-24/foto.jpg", titulo: "Feliz Navidad, mi amor", texto: "Esa noche en el Puente de los Suspiros pensé que no quería estar en ningún otro lugar.\nTu último regalo brilla: un anillito para que me lleves siempre contigo.\nTe amo muchoo, mi amorcito." }
   ]
 };
