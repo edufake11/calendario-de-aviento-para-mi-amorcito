@@ -108,7 +108,7 @@ window.CALENDARIO = {
            "galeria" | "pregunta" | "audio" | "video" | "playlist"
      ------------------------------------------------------------------------ */
   sorpresas: [
-    { tipo: "carta", foto: "fotos/dia-01/foto.jpg", titulo: "Empieza la cuenta regresiva", texto: "Durante 24 días vas a encontrar aquí un poquito de nosotros.\nVuelve cada noche a las 00:00: siempre habrá algo esperándote." },
+    { tipo: "regalo", foto: "fotos/dia-01/foto.jpg", titulo: "Empieza la cuenta regresiva", texto: "Durante 24 días vas a encontrar aquí un poquito de nosotros.\nY para empezar con alegría: el slime de torta de cumpleaños que querías.\nVuelve cada noche a las 00:00: siempre habrá algo esperándote." },
     { tipo: "regalo", titulo: "Un toque de sol para ti", texto: "Un bronceador en barra para que tengas ese brillito de verano.\nAunque tu mejor brillo es cuando sonríes." },
     { tipo: "carta", foto: "fotos/dia-03/foto.jpg", titulo: "Mira esa carita", texto: "Si alguna vez no sabes cuánto te amo, piensa en cómo nos mira Moca.\nAsí, pero más." },
     { tipo: "regalo", titulo: "Una salida y algo para que huelas a dulce", texto: "Hoy te regalo un perfume que se llama «Sweetest Song», como nuestra canción.\nY además: una noche para salir juntos a ver las luces de Navidad.\nTú dices a dónde, y el chocolate caliente va por mi cuenta." },
@@ -116,7 +116,7 @@ window.CALENDARIO = {
     { tipo: "regalo", titulo: "Un día con todo lo que tú elijas", texto: "Desayuno, plan, comida, peli y postre.\nTodo el día decides tú y yo solo digo que sí.\nY para cerrar el día, un juego solo para los dos: ya veremos quién se pone más rojo." },
     { tipo: "carta", foto: "fotos/dia-07/foto.jpg", titulo: "Nuestro viaje", texto: "Uno de mis recuerdos favoritos.\nQuiero muchos viajes más contigo." },
     { tipo: "regalo", titulo: "El que querías para tu cumple", texto: "Sé que lo querías para tu cumpleaños y no pude dártelo.\nTarde, pero llegó: ahora sí es tuyo." },
-    { tipo: "regalo", foto: "fotos/dia-09/foto.jpg", titulo: "Prueba de que estamos igual de locos", texto: "Por eso nos entendemos tan bien.\nY como sé que lo querías: un slime de torta de cumpleaños para que juegues todo lo que quieras.\nNo cambies nunca." },
+    { tipo: "carta", foto: "fotos/dia-09/foto.jpg", titulo: "Prueba de que estamos igual de locos", texto: "Por eso nos entendemos tan bien.\nNo cambies nunca." },
     { tipo: "regalo", titulo: "Un poquito de glow", texto: "Para que tu maquillaje te dure todo el día.\nAunque sin nada ya eres la más bonita." },
     { tipo: "carta", foto: "fotos/dia-11/foto.jpg", titulo: "Esa laguna en Huaraz", texto: "Hacía frío, había viento y estaba nublado.\nY yo estaba feliz porque estaba contigo." },
     { tipo: "regalo", titulo: "Un Minion para ti", texto: "Bob y su osito Tim vienen a hacerte compañía.\nPara que lo abraces cuando yo no esté." },
