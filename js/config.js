@@ -109,7 +109,7 @@ window.CALENDARIO = {
      ------------------------------------------------------------------------ */
   sorpresas: [
     { tipo: "regalo", foto: "fotos/dia-01/foto.jpg", titulo: "Empieza la cuenta regresiva", texto: "Durante 24 días vas a encontrar aquí un poquito de nosotros.\nY para empezar con alegría: el slime de torta de cumpleaños que querías.\nVuelve cada noche a las 00:00: siempre habrá algo esperándote." },
-    { tipo: "regalo", titulo: "Un toque de sol para ti", texto: "Un bronceador en barra para que tengas ese brillito de verano.\nAunque tu mejor brillo es cuando sonríes." },
+    { tipo: "regalo", titulo: "Un poquito de verano", texto: "Cabe en tu mano y guarda un brillito de sol.\nAunque tu mejor brillo es cuando sonríes." },
     { tipo: "carta", foto: "fotos/dia-03/foto.jpg", titulo: "Mira esa carita", texto: "Si alguna vez no sabes cuánto te amo, piensa en cómo nos mira Moca.\nAsí, pero más." },
     { tipo: "regalo", titulo: "Una noche y un secreto dulce", texto: "Tu regalo de hoy tiene nombre de canción, como la nuestra.\nY además: una noche para salir juntos a ver las luces de Navidad.\nTú dices a dónde, y el chocolate caliente va por mi cuenta." },
     { tipo: "rompecabezas", foto: "fotos/dia-05/foto.jpg", titulo: "Nuestras fotos de la compu", texto: "Cualquier lugar se vuelve bonito si estás tú.\nHasta una computadora de la universidad." },
