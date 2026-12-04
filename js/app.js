@@ -404,7 +404,7 @@
         const dato = Estado.datos(d);
         lista.append(h("button", { type: "button", class: "album-ficha tipo-" + s.tipo, onclick: () => abrirSorpresa(d) },
           h("span", { class: "ficha-dia", text: pad2(d) }),
-          h("span", { class: "ficha-texto" }, h("small", { text: window.Sorpresas.etiqueta(s.tipo) + (s.tipo === "vale" && dato.canjeado ? " · canjeado" : "") }), h("strong", { text: s.titulo }))));
+          h("span", { class: "ficha-texto" }, h("small", { text: window.Sorpresas.etiqueta(s.tipo) + ((s.tipo === "vale" || s.cupon) && dato.canjeado ? " · canjeado" : "") }), h("strong", { text: s.titulo }))));
       }
     });
     $("#albumVacio").hidden = abiertas.length > 0;

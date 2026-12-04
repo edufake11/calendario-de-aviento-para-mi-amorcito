@@ -8,10 +8,10 @@
 
    Al publicar cambios, sube VERSION (y el ?v= de index.html) para que
    se borre la copia anterior. */
-const VERSION = "adri-v17";
+const VERSION = "adri-v18";
 const BASICOS = [
-  "./", "index.html", "css/estilos.css?v=17",
-  "js/config.js?v=17", "js/audio.js?v=17", "js/efectos.js?v=17", "js/sorpresas.js?v=17", "js/app.js?v=17",
+  "./", "index.html", "css/estilos.css?v=18",
+  "js/config.js?v=18", "js/audio.js?v=18", "js/efectos.js?v=18", "js/sorpresas.js?v=18", "js/app.js?v=18",
   "manifest.webmanifest", "iconos/icono-192.png", "iconos/icono-512.png"
 ];
 

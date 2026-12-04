@@ -101,6 +101,8 @@
   /* ------------------------------------------------------------- REGALO */
   function regalo(s, ctx) {
     const revelado = contenido(s, ctx, { nota: true });
+    // Algunos regalos traen además un vale (una salida, un plan) para canjear otro día.
+    if (s.cupon) revelado.append(h("div", { class: "cupon-extra" }, vale(s.cupon, ctx)));
     const caja = h("button", { type: "button", class: "caja-regalo", "aria-label": "Abrir el regalo" },
       h("span", { class: "caja-rayos", "aria-hidden": "true" }),
       h("span", { class: "caja-tapa", "aria-hidden": "true" }, h("span", { class: "caja-lazo" })),

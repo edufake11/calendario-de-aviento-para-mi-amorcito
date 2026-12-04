@@ -991,3 +991,6 @@ body.cancion-sonando .brazo { transform: rotate(24deg); }
   .puerta.hoy.disponible .hoja-frente, .puerta.hoy.disponible::after { animation: none; }
   .visor-escenario img.entra-der, .visor-escenario img.entra-izq { animation: none; }
 }
+
+/* Vale que acompaña a un regalo */
+.cupon-extra { width: 100%; margin-top: 18px; padding-top: 18px; border-top: 1px dashed rgba(212, 175, 106, 0.35); }
