@@ -118,7 +118,7 @@ window.CALENDARIO = {
       cupon: { titulo: "Vale por un día con todo lo que tú elijas", texto: "Desayuno, plan, comida, peli y postre.\nTodo el día decides tú y yo solo digo que sí." } },
     { tipo: "carta", foto: "fotos/dia-07/foto.jpg", titulo: "Nuestro viaje", texto: "Uno de mis recuerdos favoritos.\nQuiero muchos viajes más contigo." },
     { tipo: "regalo", titulo: "El que querías para tu cumple", texto: "Sé que lo querías para tu cumpleaños y no pude dártelo.\nTarde, pero llegó: ahora sí es tuyo." },
-    { tipo: "carta", foto: "fotos/dia-09/foto.jpg", titulo: "Prueba de que estamos igual de locos", texto: "Por eso nos entendemos tan bien.\nNo cambies nunca." },
+    { tipo: "regalo", foto: "fotos/dia-09/foto.jpg", titulo: "Prueba de que estamos igual de locos", texto: "Por eso nos entendemos tan bien.\nHoy alguien pequeñito y suavecito, con disfraz de osito, quiere acompañarte a donde vayas.\nNo cambies nunca." },
     { tipo: "regalo", titulo: "Un secreto para tu espejo", texto: "Es pequeñito y te va a acompañar en tus mañanas frente al espejo.\nAunque sin nada ya eres la más bonita." },
     { tipo: "carta", foto: "fotos/dia-11/foto.jpg", titulo: "Esa laguna en Huaraz", texto: "Hacía frío, había viento y estaba nublado.\nY yo estaba feliz porque estaba contigo." },
     { tipo: "regalo", titulo: "Alguien quiere conocerte", texto: "Es amarillo, un poco travieso y no viene solo.\nPara que lo abraces cuando yo no esté." },

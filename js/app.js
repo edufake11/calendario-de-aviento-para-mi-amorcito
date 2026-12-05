@@ -123,7 +123,7 @@
   /* Personalidad de cada puerta: color, patrón e ícono. */
   const VARIANTES = ["vino", "oro", "crema", "noche"];
   const PATRONES = ["liso", "rayas", "puntos", "rombos", "estrellado"];
-  const ICONO_DIA = [null, "regalo", "regalo", "corazon", "regalo", "esfera", "lazo", "arbol", "regalo", "campana", "vela", "copo", "regalo", "luna", "regalo", "corazon", "corazon", "estrella", "regalo", "copo", "regalo", "baston", "regalo", "vela", "arbol"];
+  const ICONO_DIA = [null, "regalo", "regalo", "corazon", "regalo", "esfera", "lazo", "arbol", "regalo", "regalo", "vela", "copo", "regalo", "luna", "regalo", "corazon", "corazon", "estrella", "regalo", "copo", "regalo", "baston", "regalo", "vela", "arbol"];
   const EFECTO_DIA = d => ((CFG.sorpresas[d - 1] || {}).aniversario ? "corazones" : ["oro", "estrellas", "corazones", "nieve"][d % 4]);
   const MESES_ES = "diciembre";
 
